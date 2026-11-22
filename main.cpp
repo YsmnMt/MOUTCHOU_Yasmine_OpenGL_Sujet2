@@ -28,7 +28,6 @@ int main()
         return -1;
     }
 
-
     glfwWindowHint(GLFW_SAMPLES, 4); //antialiasing
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3); //version 3.3
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -47,7 +46,6 @@ int main()
     GLFWmonitor* primary = glfwGetPrimaryMonitor();
     glfwGetMonitorWorkarea(primary,nullptr,nullptr, &width, &height);
 
-
     GLFWwindow* window = glfwCreateWindow(width,height,"OpenGL_API",NULL,NULL);
     glfwSwapInterval(1);
     if (window==NULL){
@@ -58,8 +56,6 @@ int main()
 
     glfwMakeContextCurrent(window);
 
-
-
     /////////////////////////Initialisation de GLEW/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     //Initialise GLEW
@@ -69,8 +65,6 @@ int main()
         return -1;
     }
     glEnable(GL_CULL_FACE);
-
-
 
     /////////////////////////Création du renderer, qui permettra de faire les dessins///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -100,24 +94,39 @@ int main()
 
     camera.Bind(&shader);
 
-
-
     shader.Unbind();
     shader.Bind();
 
     Object o(path+"/suzanne.obj",path+"/texture_suzanne.png");
-    //Object o(path+"/obj/dora1.obj",path+"/textures/dora1.png");
-    //Object o2("/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/obj/dora2.obj","/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/textures/dora2.png");
-    //Object o("/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/obj/cube2.obj","/home/FGeniet/ENSG/2022-2023/OpenGL/opengl_api_tsi/textures/marbre.png");
+
+    /////////////////////////On crée le sol/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    float demiCote = 500.0f;
+
+    //Mis en place des sommets
+
+    std::vector<glm::vec3> solSommets = {
+        glm::vec3(-demiCote, 0, -demiCote), glm::vec3(-demiCote, 0, demiCote), glm::vec3( demiCote, 0, demiCote),
+        glm::vec3(-demiCote, 0, -demiCote), glm::vec3( demiCote, 0, demiCote), glm::vec3( demiCote, 0, -demiCote)
+    };
+
+    std::vector<glm::vec2> solUV = {
+        glm::vec2(0, 1), glm::vec2(0, 0), glm::vec2(1, 0),
+        glm::vec2(0, 1), glm::vec2(1, 0), glm::vec2(1, 1)
+    };
+
+    //Mis en place des normales du sol
+
+    std::vector<glm::vec3> solNormales(6, glm::vec3(0, 1, 0));
+
+    Object sol(solSommets, solUV, solNormales, path+ "/carteMonde_Nasa-Topo.jpg");
 
     glm::mat4 p = camera.getProjectionMatrix();
     glm::mat4 v = camera.getViewMatrix();
     glm::mat4 m = o.getModelMatrix();
 
     glm::mat4 mvp = p*v*m;
-
-
-
+    sol.position = glm::vec3(0, -2, 0);
 
     //shader.setUniformMat4f("MVP",mvp);
 
@@ -127,14 +136,11 @@ int main()
     PointLight pl(glm::vec3(0,0,15), glm::vec3(1,1,1), 50);
     pl.Bind(&shader);
 
-
-
     /////////////////////////On crée les contrôles/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     NavigationControls controls(window, &camera,&pl, &o);
 
     /////////////////////////Boucle de rendu/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
 
     // Assure que l'on peut capturer la touche d'échappement enfoncée ci-dessous
     glfwSetInputMode(window, GLFW_STICKY_KEYS, GL_TRUE);
@@ -153,18 +159,13 @@ int main()
 
     while(glfwGetKey(window, GLFW_KEY_ESCAPE) != GLFW_PRESS && !glfwWindowShouldClose(window)){
 
-
-
         ////////////////On commence par update le temps///////////////
 
         renderer.Clear();
 
-
-
         currentTime = glfwGetTime();
         deltaTime = currentTime-lastTime;
         lastTime = currentTime;
-
 
         ////////////////On bouge la camera///////////////
 
@@ -175,20 +176,19 @@ int main()
         v = camera.getViewMatrix();
         m = o.getModelMatrix();
 
-
-
-
         shader.setUniformMat4f("MVP",p*v*m);
         shader.setUniformMat4f("M", m);
 
         ////////////////On dessine///////////////
 
-
-
-
         renderer.Draw(va, o, shader);
 
+        ////////////////Dessin du sol///////////////
 
+        glm::mat4 matSol = sol.getModelMatrix();
+        shader.setUniformMat4f("MVP", p*v*matSol);
+        shader.setUniformMat4f("M", matSol);
+        renderer.Draw(va, sol, shader);
 
         ////////////////Partie rafraichissement de l'image et des évènements///////////////
 

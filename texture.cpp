@@ -21,6 +21,10 @@ Texture::Texture(const std::string &path):m_RendererID(0),m_FilePath(path),m_Loc
     if (m_LocalBuffer){
         stbi_image_free(m_LocalBuffer);
     }
+
+    if (m_LocalBuffer == nullptr){
+        std::cout<<"Texture introuvable : "<<path<<std::endl;
+    }
 }
 
 Texture::~Texture()
