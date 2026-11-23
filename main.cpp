@@ -97,7 +97,8 @@ int main()
     shader.Unbind();
     shader.Bind();
 
-    Object o(path+"/suzanne.obj",path+"/texture_suzanne.png");
+    Object avion(path+"/avion_ligne.obj",path+"/avion_bryanair.png");
+    avion.position = glm::vec3(0, 0, -30);
 
     /////////////////////////On crée le sol/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -123,7 +124,7 @@ int main()
 
     glm::mat4 p = camera.getProjectionMatrix();
     glm::mat4 v = camera.getViewMatrix();
-    glm::mat4 m = o.getModelMatrix();
+    glm::mat4 m = avion.getModelMatrix();
 
     glm::mat4 mvp = p*v*m;
     sol.position = glm::vec3(0, -2, 0);
@@ -138,7 +139,7 @@ int main()
 
     /////////////////////////On crée les contrôles/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    NavigationControls controls(window, &camera,&pl, &o);
+    NavigationControls controls(window, &camera,&pl, &avion);
 
     /////////////////////////Boucle de rendu/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -169,19 +170,18 @@ int main()
 
         ////////////////On bouge la camera///////////////
 
-        o.rotationAngles.y=currentTime;
         controls.update(deltaTime, &shader);
         camera.computeMatrices(width, height);
         p = camera.getProjectionMatrix();
         v = camera.getViewMatrix();
-        m = o.getModelMatrix();
+        m = avion.getModelMatrix();
 
         shader.setUniformMat4f("MVP",p*v*m);
         shader.setUniformMat4f("M", m);
 
         ////////////////On dessine///////////////
 
-        renderer.Draw(va, o, shader);
+        renderer.Draw(va, avion, shader);
 
         ////////////////Dessin du sol///////////////
 
