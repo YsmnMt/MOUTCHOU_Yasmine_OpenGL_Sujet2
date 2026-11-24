@@ -1,0 +1,62 @@
+#include "avion.h"
+#include <algorithm>
+#include <cmath>
+#include "glm/gtc/matrix_transform.hpp"
+
+Avion::Avion(glm::vec3 positionDepart) :
+    position(positionDepart), vitesse(VITESSE_MIN), angleHorizontal(0.0f), angleVertical(0.0f)
+{
+
+}
+
+//Méthode afin que la vitesse augmente mais ne dépasse jamais la vitesse max définie dans le avion.h
+void Avion::accelerer(float deltaTime)
+{
+    vitesse = std::min(vitesse + ACCELERATION * deltaTime, VITESSE_MAX);
+}
+
+void Avion::ralentir(float deltaTime)
+{
+    vitesse = std::max(vitesse - ACCELERATION * deltaTime, VITESSE_MIN);
+}
+
+void Avion::tourner(float deltaTime, float sens)
+{
+    angleHorizontal += sens * VITESSE_ROTATION * deltaTime;
+}
+
+void Avion::incliner(float deltaTime, float sens)
+{
+    angleVertical = glm::clamp(angleVertical + sens * VITESSE_ROTATION * deltaTime,
+                               ANGLE_VERTICAL_MIN, ANGLE_VERTICAL_MAX);
+}
+
+//L'avion avance tout droit dans la direction vers laquelle son nez pointe
+void Avion::avancer(float deltaTime)
+{
+    position += getDirection() * vitesse * deltaTime;
+}
+
+glm::vec3 Avion::getPosition() const
+{
+    return position;
+}
+
+//Méthode qui transforme les deux angles en la direction vers laquelle pointe le nez de l'avion
+glm::vec3 Avion::getDirection() const
+{
+    return glm::vec3(cos(angleVertical) * sin(angleHorizontal),
+                     sin(angleVertical),
+                     cos(angleVertical) * cos(angleHorizontal));
+}
+
+//Matrice qui place et oriente l'avion avant le dessin de celui-ci
+glm::mat4 Avion::getModelMatrix() const
+{
+    glm::mat4 m=glm::translate(glm::mat4(1.0f), position);
+    m = glm::rotate(m, angleHorizontal, glm::vec3(0, 1, 0));
+    m = glm::rotate(m, -angleVertical, glm::vec3(1, 0, 0));
+    m = glm::rotate(m, -3.14f/2.0f, glm::vec3(0, 1, 0));
+    return m;
+}
+

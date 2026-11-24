@@ -1,0 +1,39 @@
+#ifndef AVION_H
+#define AVION_H
+
+#include "glm/glm.hpp"
+
+class Avion
+{
+public:
+    Avion(glm::vec3 positionDepart);
+
+    //Les commandes du mode de contrôle de l'avion pour l'utilisateur
+
+    void accelerer(float deltaTime);
+    void ralentir(float deltaTime);
+    void tourner(float deltaTime, float sens); //+1 = gauche, -1 = droite
+    void incliner(float deltaTime, float sens); //+1 = monter, -1 = descendre
+    void avancer(float deltaTime);
+
+    glm::vec3 getPosition() const;
+    glm::vec3 getDirection() const;
+    glm::mat4 getModelMatrix() const;
+
+private:
+    glm::vec3 position;
+    float vitesse;
+    float angleHorizontal;
+    float angleVertical;
+
+    static constexpr float VITESSE_MIN = 10.0f;
+    static constexpr float VITESSE_MAX = 50.0f;
+
+    static constexpr float ANGLE_VERTICAL_MAX = 0.5f; //environ 30° vers le haut
+    static constexpr float ANGLE_VERTICAL_MIN = -0.5f; //environ 30° vers le bas
+
+    static constexpr float ACCELERATION = 15.0f;
+    static constexpr float VITESSE_ROTATION = 0.8f;
+};
+
+#endif // AVION_H

@@ -14,6 +14,7 @@
 #include "pointlight.h"
 #include "object.h"
 #include "fpscontrols.h"
+#include "avion.h"
 
 using namespace std;
 
@@ -96,8 +97,8 @@ int main()
     shader.Unbind();
     shader.Bind();
 
-    Object avion(path+"/avion_ligne.obj",path+"/avion_bryanair.png");
-    avion.position = glm::vec3(0, 0, -30);
+    Object modeleAvion(path+"/avion_ligne.obj",path+"/avion_bryanair.png");
+    Avion avion(glm::vec3(0, 3, -100));
 
     /////////////////////////On crée le sol/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -128,8 +129,6 @@ int main()
     glm::mat4 mvp = p*v*m;
     sol.position = glm::vec3(0, -2, 0);
 
-    //shader.setUniformMat4f("MVP",mvp);
-
     shader.setUniformMat4f("MVP",mvp);
     shader.setUniformMat4f("M", m);
 
@@ -142,7 +141,7 @@ int main()
 
     /////////////////////////On crée les contrôles/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    NavigationControls controls(window, &camera, &soleil, &avion);
+    NavigationControls controls(window, &camera, &soleil, &modeleAvion);
 
     /////////////////////////Boucle de rendu/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -177,6 +176,9 @@ int main()
         soleil.position = glm::vec3(rayonSoleil*cos(angleSoleil), rayonSoleil*sin(angleSoleil), 0);
         controls.update(deltaTime, &shader);
         camera.computeMatrices(width, height);
+
+        avion.avancer(deltaTime);
+
         p = camera.getProjectionMatrix();
         v = camera.getViewMatrix();
         m = avion.getModelMatrix();
@@ -186,7 +188,7 @@ int main()
 
         ////////////////On dessine///////////////
 
-        renderer.Draw(va, avion, shader);
+        renderer.Draw(va, modeleAvion, shader);
 
         ////////////////Dessin du sol///////////////
 
