@@ -13,7 +13,6 @@
 #include "navigationcontrols.h"
 #include "pointlight.h"
 #include "object.h"
-#include "pointlight.h"
 #include "fpscontrols.h"
 
 using namespace std;
@@ -134,12 +133,16 @@ int main()
     shader.setUniformMat4f("MVP",mvp);
     shader.setUniformMat4f("M", m);
 
-    PointLight pl(glm::vec3(0,0,15), glm::vec3(1,1,1), 50);
-    pl.Bind(&shader);
+     /////////////////////////On crée le soleil, la lumière ponctuelle autour du plan/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    const float rayonSoleil = 2000.0f;
+    const float vitesseSoleil = 2.0f*3.14f/60.0f;
+
+    PointLight soleil(glm::vec3(rayonSoleil, 0, 0), glm::vec3(1, 1, 1), 4000000.0f);
 
     /////////////////////////On crée les contrôles/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    NavigationControls controls(window, &camera,&pl, &avion);
+    NavigationControls controls(window, &camera, &soleil, &avion);
 
     /////////////////////////Boucle de rendu/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -170,6 +173,8 @@ int main()
 
         ////////////////On bouge la camera///////////////
 
+        float angleSoleil = vitesseSoleil*currentTime + 3.14f/4;
+        soleil.position = glm::vec3(rayonSoleil*cos(angleSoleil), rayonSoleil*sin(angleSoleil), 0);
         controls.update(deltaTime, &shader);
         camera.computeMatrices(width, height);
         p = camera.getProjectionMatrix();
