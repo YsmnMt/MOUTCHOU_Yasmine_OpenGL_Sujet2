@@ -45,7 +45,7 @@ int main()
     GLFWmonitor* primary = glfwGetPrimaryMonitor();
     glfwGetMonitorWorkarea(primary,nullptr,nullptr, &width, &height);
 
-    GLFWwindow* window = glfwCreateWindow(width,height,"OpenGL_API",NULL,NULL);
+    GLFWwindow* window = glfwCreateWindow(width,height,"Simulateur de vol en 3D",NULL,NULL);
     glfwSwapInterval(1);
     if (window==NULL){
         fprintf(stderr, "Failed to open GLFW window. If you have an Intel GPU, they are not 3.3 compatible. Try the 2.1 version of the tutorials.\n");
@@ -73,30 +73,27 @@ int main()
     /////////////////////////Instenciation de la camera///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     Camera camera(width, height);
-    //On ajoute les contrôles à la camera
 
     /////////////////////////Instenciation des shaders///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /////////////////////////On crée un Renderer/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     Renderer renderer;
 
-    string path="/Users/ysmnmtch/Downloads/TP1_openGL/tp1";
+    string path= DOSSIER_PROJET;
 
     /////////////////////////On crée un Shader/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    Shader shader(path+"/SimpleVertexShader.vsh", path+"/SimpleFragmentShader.fsh");
+    Shader shader(path+"/shaders/SimpleVertexShader.vsh", path+"/shaders/SimpleFragmentShader.fsh");
     shader.Bind();
 
     /////////////////////////On crée la caméra/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    //On ajoute les contrôles à la camera
 
     camera.Bind(&shader);
 
     shader.Unbind();
     shader.Bind();
 
-    Object modeleAvion(path+"/avion_ligne.obj",path+"/avion_bryanair.png");
+    Object modeleAvion(path+"/obj/avion_ligne.obj",path+"/textures/avion_bryanair.png");
     Avion avion(glm::vec3(0, 50, 0));
 
     /////////////////////////On crée le sol/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -119,7 +116,7 @@ int main()
 
     std::vector<glm::vec3> solNormales(6, glm::vec3(0, 1, 0));
 
-    Object sol(solSommets, solUV, solNormales, path+ "/carteMonde_Nasa-Topo.jpg");
+    Object sol(solSommets, solUV, solNormales, path+"/textures/carteMonde_Nasa-Topo.jpg");
 
     glm::mat4 p = camera.getProjectionMatrix();
     glm::mat4 v = camera.getViewMatrix();

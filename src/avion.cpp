@@ -9,7 +9,7 @@ Avion::Avion(glm::vec3 positionDepart) :
 
 }
 
-//Méthode afin que la vitesse augmente mais ne dépasse jamais la vitesse max définie dans le avion.h
+//Méthode afin que la vitesse augmente mais ne dépasse jamais la vitesse max définie dans avion.h
 void Avion::accelerer(float deltaTime)
 {
     vitesse = std::min(vitesse + ACCELERATION * deltaTime, VITESSE_MAX);
@@ -36,8 +36,7 @@ void Avion::incliner(float deltaTime, float sens)
 void Avion::avancer(float deltaTime)
 {
     float roulisCible = -sensVirage * ROULIS_MAX; //l'inclinaison visée de l'avion, environ 30° d'un côté et 0 si l'utilisateur ne tourne pas l'avion
-    angleRoulis += (roulisCible - angleRoulis) * std::min(
-                       1.0f, VITESSE_ROULIS * deltaTime);
+    angleRoulis += (roulisCible - angleRoulis) * std::min(1.0f, VITESSE_ROULIS * deltaTime);
     sensVirage = 0.0f;
     position += getDirection() * vitesse * deltaTime;
 }

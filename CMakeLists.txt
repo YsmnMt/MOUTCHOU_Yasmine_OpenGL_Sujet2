@@ -5,25 +5,27 @@ project(tp1 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(tp1 main.cpp
-    renderer.h renderer.cpp
-    vertexarray.h vertexarray.cpp
-    shader.h shader.cpp
-    vertexbuffer.h vertexbuffer.cpp
-    SimpleVertexShader.vsh SimpleFragmentShader.fsh
-    object.h object.cpp
-    uvbuffer.h uvbuffer.cpp
-    texture.h texture.cpp
-    stb_image.h stb_image.cpp
-    camera.h camera.cpp
-    controls.h controls.cpp
-    indexbuffer.h indexbuffer.cpp
-    pointlight.h pointlight.cpp
-    userinterface.h userinterface.cpp
-    imgui/imgui.cpp imgui/imgui_draw.cpp imgui/imgui_tables.cpp imgui/imgui_widgets.cpp imgui/imgui_demo.cpp
-    imgui/backends/imgui_impl_glfw.cpp imgui/backends/imgui_impl_opengl3.cpp
-    avion.h avion.cpp
-    avioncontrols.h avioncontrols.cpp)
+add_executable(tp1 src/main.cpp
+    src/renderer.h src/renderer.cpp
+    src/vertexarray.h src/vertexarray.cpp
+    src/shader.h src/shader.cpp
+    src/vertexbuffer.h src/vertexbuffer.cpp
+    shaders/SimpleVertexShader.vsh shaders/SimpleFragmentShader.fsh
+    src/object.h src/object.cpp
+    src/uvbuffer.h src/uvbuffer.cpp
+    src/texture.h src/texture.cpp
+    src/stb_image.h src/stb_image.cpp
+    src/camera.h src/camera.cpp
+    src/controls.h src/controls.cpp
+    src/indexbuffer.h src/indexbuffer.cpp
+    src/pointlight.h src/pointlight.cpp
+    src/userinterface.h src/userinterface.cpp
+    src/imgui/imgui.cpp src/imgui/imgui_draw.cpp src/imgui/imgui_tables.cpp src/imgui/imgui_widgets.cpp src/imgui/imgui_demo.cpp
+    src/imgui/backends/imgui_impl_glfw.cpp src/imgui/backends/imgui_impl_opengl3.cpp
+    src/avion.h src/avion.cpp
+    src/avioncontrols.h src/avioncontrols.cpp)
+
+target_compile_definitions(tp1 PRIVATE DOSSIER_PROJET="${CMAKE_CURRENT_SOURCE_DIR}")
 
 if(APPLE)
     find_package(glfw3 REQUIRED)
