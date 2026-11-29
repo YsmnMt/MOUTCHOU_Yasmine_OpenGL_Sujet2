@@ -11,13 +11,14 @@ uniform sampler2D myTextureSampler;
 uniform vec3 lightColor;
 uniform float lightPower;
 uniform vec3 ambiantLight;
+uniform vec3 objectColor;
 
 out vec3 color;
 
 void main(){
 
   // color = fragmentColor;
-  vec3 MaterialDiffuseColor = texture(myTextureSampler,UV).rgb;
+  vec3 MaterialDiffuseColor = texture(myTextureSampler,UV).rgb * objectColor;
   float distance = length( lightDirection );
   vec3 n = normalize( normal );
   vec3 l = normalize( lightDirection );

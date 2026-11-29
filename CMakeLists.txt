@@ -17,8 +17,6 @@ add_executable(tp1 main.cpp
     stb_image.h stb_image.cpp
     camera.h camera.cpp
     controls.h controls.cpp
-    navigationcontrols.h navigationcontrols.cpp
-    fpscontrols.h fpscontrols.cpp
     indexbuffer.h indexbuffer.cpp
     pointlight.h pointlight.cpp
     userinterface.h userinterface.cpp

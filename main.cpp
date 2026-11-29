@@ -14,6 +14,7 @@
 #include "object.h"
 #include "avion.h"
 #include "avioncontrols.h"
+#include "userinterface.h"
 
 using namespace std;
 
@@ -132,9 +133,11 @@ int main()
      /////////////////////////On crée le soleil, la lumière ponctuelle autour du plan/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     const float rayonSoleil = 2000.0f;
-    const float vitesseSoleil = 2.0f*3.14f/60.0f;
+    const float heuresParSeconde = 24.0f/60.0f;
 
     PointLight soleil(glm::vec3(rayonSoleil, 0, 0), glm::vec3(1, 1, 1), 4000000.0f);
+
+    UserInterface reglages(&soleil, window);
 
     /////////////////////////Boucle de rendu/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -166,8 +169,14 @@ int main()
 
         ////////////////On met à jour le soleil, l'avion et la caméra///////////////
 
-        float angleSoleil = vitesseSoleil*currentTime + 3.14f/4;
-        soleil.position = glm::vec3(rayonSoleil*cos(angleSoleil), rayonSoleil*sin(angleSoleil), 0);
+        if(reglages.passageTemps)
+            reglages.heure += heuresParSeconde * deltaTime;
+        if(reglages.heure >= 24.0f)
+            reglages.heure -= 24.0f;
+
+        float angleSoleil = (reglages.heure - 6.0f)/24.0f * 2.0f * 3.14f;
+
+        soleil.position = glm::vec3(rayonSoleil * cos(angleSoleil), rayonSoleil * sin(angleSoleil), 0);
         soleil.Bind(&shader);
         pilotage.update(deltaTime, &shader);
         camera.computeMatrices(width, height);
@@ -182,6 +191,8 @@ int main()
 
         ////////////////On dessine///////////////
 
+        shader.setUniform3fv("objectColor", reglages.couleurAvion);
+
         renderer.Draw(va, modeleAvion, shader);
 
         ////////////////Dessin du sol///////////////
@@ -189,7 +200,11 @@ int main()
         glm::mat4 matSol = sol.getModelMatrix();
         shader.setUniformMat4f("MVP", p*v*matSol);
         shader.setUniformMat4f("M", matSol);
+        shader.setUniform3fv("objectColor", glm::vec3(1, 1, 1)); //afin que la carte garde ses vraies couleurs, choix du blanc
+
         renderer.Draw(va, sol, shader);
+
+        reglages.Draw(); //l'interface est dessinée à la fin pour qu'elle reste au-dessus de la scène
 
         ////////////////Partie rafraichissement de l'image et des évènements///////////////
 
