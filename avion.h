@@ -25,6 +25,8 @@ private:
     float vitesse;
     float angleHorizontal;
     float angleVertical;
+    float angleRoulis; //inclinaison des ailes lors d'un virage à gauche ou à droite
+    float sensVirage;
 
     static constexpr float VITESSE_MIN = 10.0f;
     static constexpr float VITESSE_MAX = 50.0f;
@@ -34,6 +36,9 @@ private:
 
     static constexpr float ACCELERATION = 15.0f;
     static constexpr float VITESSE_ROTATION = 0.8f;
+
+    static constexpr float ROULIS_MAX = 0.5f;
+    static constexpr float VITESSE_ROULIS = 3.0f;
 };
 
 #endif // AVION_H

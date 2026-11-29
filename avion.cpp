@@ -4,7 +4,7 @@
 #include "glm/gtc/matrix_transform.hpp"
 
 Avion::Avion(glm::vec3 positionDepart) :
-    position(positionDepart), vitesse(VITESSE_MIN), angleHorizontal(0.0f), angleVertical(0.0f)
+    position(positionDepart), vitesse(VITESSE_MIN), angleHorizontal(0.0f), angleVertical(0.0f), angleRoulis(0.0f), sensVirage(0.0f)
 {
 
 }
@@ -23,6 +23,7 @@ void Avion::ralentir(float deltaTime)
 void Avion::tourner(float deltaTime, float sens)
 {
     angleHorizontal += sens * VITESSE_ROTATION * deltaTime;
+    sensVirage = sens;
 }
 
 void Avion::incliner(float deltaTime, float sens)
@@ -34,6 +35,10 @@ void Avion::incliner(float deltaTime, float sens)
 //L'avion avance tout droit dans la direction vers laquelle son nez pointe
 void Avion::avancer(float deltaTime)
 {
+    float roulisCible = -sensVirage * ROULIS_MAX; //l'inclinaison visée de l'avion, environ 30° d'un côté et 0 si l'utilisateur ne tourne pas l'avion
+    angleRoulis += (roulisCible - angleRoulis) * std::min(
+                       1.0f, VITESSE_ROULIS * deltaTime);
+    sensVirage = 0.0f;
     position += getDirection() * vitesse * deltaTime;
 }
 
@@ -56,6 +61,7 @@ glm::mat4 Avion::getModelMatrix() const
     glm::mat4 m=glm::translate(glm::mat4(1.0f), position);
     m = glm::rotate(m, angleHorizontal, glm::vec3(0, 1, 0));
     m = glm::rotate(m, -angleVertical, glm::vec3(1, 0, 0));
+    m = glm::rotate(m, angleRoulis, glm::vec3(0, 0, 1));
     m = glm::rotate(m, -3.14f/2.0f, glm::vec3(0, 1, 0));
     return m;
 }
