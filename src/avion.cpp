@@ -46,6 +46,11 @@ glm::vec3 Avion::getPosition() const
     return position;
 }
 
+float Avion::getVitesse() const
+{
+    return vitesse;
+}
+
 //Méthode qui transforme les deux angles en la direction vers laquelle pointe le nez de l'avion
 glm::vec3 Avion::getDirection() const
 {

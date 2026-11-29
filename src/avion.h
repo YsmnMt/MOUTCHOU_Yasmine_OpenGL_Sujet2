@@ -17,6 +17,7 @@ public:
     void avancer(float deltaTime);
 
     glm::vec3 getPosition() const;
+    float getVitesse() const;
     glm::vec3 getDirection() const;
     glm::mat4 getModelMatrix() const;
 

@@ -137,7 +137,7 @@ int main()
 
     PointLight soleil(glm::vec3(rayonSoleil, 0, 0), glm::vec3(1, 1, 1), 3000000.0f);
 
-    UserInterface reglages(&soleil, window);
+    UserInterface reglages(&soleil, &avion, window);
 
     /////////////////////////Boucle de rendu/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 

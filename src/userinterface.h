@@ -2,6 +2,7 @@
 #define USERINTERFACE_H
 
 #include "pointlight.h"
+#include "avion.h"
 #include "imgui/imgui.h"
 #include "imgui/backends/imgui_impl_glfw.h"
 #include "imgui/backends/imgui_impl_opengl3.h"
@@ -9,7 +10,7 @@
 class UserInterface
 {
 public:
-    UserInterface(PointLight *pl, GLFWwindow* window);
+    UserInterface(PointLight *pl, Avion *avion, GLFWwindow* window);
     ~UserInterface();
 
     void Draw();
@@ -20,6 +21,7 @@ public:
 
 private:
     PointLight *m_pl;
+    Avion *m_avion;
 };
 
 #endif // USERINTERFACE_H
