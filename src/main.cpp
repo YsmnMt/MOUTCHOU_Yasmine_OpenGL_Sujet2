@@ -15,6 +15,7 @@
 #include "avion.h"
 #include "avioncontrols.h"
 #include "userinterface.h"
+#include "texture.h"
 
 using namespace std;
 
@@ -118,6 +119,8 @@ int main()
 
     Object sol(solSommets, solUV, solNormales, path+"/textures/carteMonde_Nasa-Topo.jpg");
 
+    Texture carteNuit(path+"/textures/carteNuit_Nasa-BlackMarble2016.jpeg");
+
     glm::mat4 p = camera.getProjectionMatrix();
     glm::mat4 v = camera.getViewMatrix();
     glm::mat4 m = avion.getModelMatrix();
@@ -206,6 +209,7 @@ int main()
         ////////////////On dessine///////////////
 
         shader.setUniform3fv("objectColor", reglages.couleurAvion);
+        shader.setUniform1f("intensiteNuit", 0.0f); //pour que la carte de nuit ne s'affiche pas sur l'avion également
 
         renderer.Draw(va, modeleAvion, shader);
 
@@ -216,8 +220,11 @@ int main()
         shader.setUniformMat4f("M", matSol);
         shader.setUniform3fv("objectColor", glm::vec3(1, 1, 1)); //afin que la carte garde ses vraies couleurs, choix du blanc
 
-        renderer.Draw(va, sol, shader);
+        carteNuit.Bind(1);
+        shader.setUniform1i("textureNuit", 1); //notre shader va chercher la carte de nuit dans l'emplacement numéro 1
+        shader.setUniform1f("intensiteNuit", 1.0f - lumiereCiel); //0 le jour et 1 la nuit
 
+        renderer.Draw(va, sol, shader);
         reglages.Draw(); //l'interface est dessinée à la fin pour qu'elle reste au-dessus de la scène
 
         ////////////////Partie rafraichissement de l'image et des évènements///////////////

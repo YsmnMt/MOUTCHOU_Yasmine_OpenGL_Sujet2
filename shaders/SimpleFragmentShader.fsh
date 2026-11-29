@@ -13,6 +13,9 @@ uniform float lightPower;
 uniform vec3 ambiantLight;
 uniform vec3 objectColor;
 
+uniform sampler2D textureNuit;
+uniform float intensiteNuit;
+
 out vec3 color;
 
 void main(){
@@ -29,7 +32,8 @@ void main(){
 
   float cosAlpha = clamp( dot( E,R ), 0.0,1.0);
 
-
-
   color = MaterialDiffuseColor *(ambiantLight + lightColor * lightPower * (cosTheta + pow(cosAlpha,60.0)) / (distance*distance));
+
+  vec3 lumieres = max(texture(textureNuit, UV).rgb - 0.1, 0.0); //on retire le fond de la carte en gardant seulement les villes
+  color += lumieres * 2.0 * vec3(1.0, 0.85, 0.6) * intensiteNuit; //lumières plus fortes
 }
