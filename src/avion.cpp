@@ -6,7 +6,6 @@
 Avion::Avion(glm::vec3 positionDepart, float angleDepart) :
     position(positionDepart), vitesse(VITESSE_MIN), angleHorizontal(angleDepart), angleVertical(0.0f), angleRoulis(0.0f), sensVirage(0.0f)
 {
-
 }
 
 //Méthode afin que la vitesse augmente mais ne dépasse jamais la vitesse max définie dans avion.h

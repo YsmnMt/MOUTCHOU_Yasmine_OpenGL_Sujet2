@@ -1,7 +1,5 @@
 #version 330 core
 
-//in vec3 fragmentColor;
-
 in vec2 UV;
 in vec3 normal;
 in vec3 lightDirection;
@@ -16,11 +14,11 @@ uniform vec3 objectColor;
 uniform sampler2D textureNuit;
 uniform float intensiteNuit;
 
+uniform vec3 couleurBrouillard;
+
 out vec3 color;
 
 void main(){
-
-  // color = fragmentColor;
   vec3 MaterialDiffuseColor = texture(myTextureSampler,UV).rgb * objectColor;
   float distance = length( lightDirection );
   vec3 n = normalize( normal );
@@ -36,4 +34,8 @@ void main(){
 
   vec3 lumieres = max(texture(textureNuit, UV).rgb - 0.1, 0.0); //on retire le fond de la carte en gardant seulement les villes
   color += lumieres * 2.0 * vec3(1.0, 0.85, 0.6) * intensiteNuit; //lumières plus fortes
+
+  float distanceCamera = length(camDirection); //distance entre ce point et la caméra de la scène
+  float brouillard = clamp((distanceCamera - 150.0) / (600.0 - 150.0), 0.0, 1.0); //pas de brouillard avant 150, total à partir de 600
+  color = mix(color, couleurBrouillard, brouillard);
 }

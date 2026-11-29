@@ -188,6 +188,8 @@ int main()
         ciel = glm::mix(ciel, couleurHorizon, horizon * 0.7f);
         glClearColor(ciel.r, ciel.g, ciel.b, 1.0f);
 
+        shader.setUniform3fv("couleurBrouillard", ciel); //afin que le brouillard prenne la couleur du ciel
+
         renderer.Clear(); //on efface l'écran avec la couleur du ciel
 
         //la lumière du ciel suit également l'heure
