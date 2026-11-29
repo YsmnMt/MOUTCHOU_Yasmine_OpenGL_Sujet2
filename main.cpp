@@ -10,17 +10,15 @@
 #include "shader.h"
 #include "renderer.h"
 #include "camera.h"
-#include "navigationcontrols.h"
 #include "pointlight.h"
 #include "object.h"
-#include "fpscontrols.h"
 #include "avion.h"
+#include "avioncontrols.h"
 
 using namespace std;
 
 int main()
 {
-
     /////////////////////////Initialisation de GLFW/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     if(!glfwInit()){
@@ -98,7 +96,7 @@ int main()
     shader.Bind();
 
     Object modeleAvion(path+"/avion_ligne.obj",path+"/avion_bryanair.png");
-    Avion avion(glm::vec3(0, 3, -100));
+    Avion avion(glm::vec3(0, 50, 0));
 
     /////////////////////////On crée le sol/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -127,7 +125,6 @@ int main()
     glm::mat4 m = avion.getModelMatrix();
 
     glm::mat4 mvp = p*v*m;
-    sol.position = glm::vec3(0, -2, 0);
 
     shader.setUniformMat4f("MVP",mvp);
     shader.setUniformMat4f("M", m);
@@ -138,10 +135,6 @@ int main()
     const float vitesseSoleil = 2.0f*3.14f/60.0f;
 
     PointLight soleil(glm::vec3(rayonSoleil, 0, 0), glm::vec3(1, 1, 1), 4000000.0f);
-
-    /////////////////////////On crée les contrôles/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    NavigationControls controls(window, &camera, &soleil, &modeleAvion);
 
     /////////////////////////Boucle de rendu/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -158,7 +151,8 @@ int main()
 
     float lastTime = glfwGetTime();
     float currentTime, deltaTime;
-    camera.Bind(&shader);
+
+    AvionControls pilotage(window, &camera, &avion);
 
     while(glfwGetKey(window, GLFW_KEY_ESCAPE) != GLFW_PRESS && !glfwWindowShouldClose(window)){
 
@@ -170,14 +164,14 @@ int main()
         deltaTime = currentTime-lastTime;
         lastTime = currentTime;
 
-        ////////////////On bouge la camera///////////////
+        ////////////////On met à jour le soleil, l'avion et la caméra///////////////
 
         float angleSoleil = vitesseSoleil*currentTime + 3.14f/4;
         soleil.position = glm::vec3(rayonSoleil*cos(angleSoleil), rayonSoleil*sin(angleSoleil), 0);
-        controls.update(deltaTime, &shader);
+        soleil.Bind(&shader);
+        pilotage.update(deltaTime, &shader);
         camera.computeMatrices(width, height);
-
-        avion.avancer(deltaTime);
+        camera.Bind(&shader);
 
         p = camera.getProjectionMatrix();
         v = camera.getViewMatrix();

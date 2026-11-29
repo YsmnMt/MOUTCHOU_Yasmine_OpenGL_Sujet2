@@ -24,7 +24,8 @@ add_executable(tp1 main.cpp
     userinterface.h userinterface.cpp
     imgui/imgui.cpp imgui/imgui_draw.cpp imgui/imgui_tables.cpp imgui/imgui_widgets.cpp imgui/imgui_demo.cpp
     imgui/backends/imgui_impl_glfw.cpp imgui/backends/imgui_impl_opengl3.cpp
-    avion.h avion.cpp)
+    avion.h avion.cpp
+    avioncontrols.h avioncontrols.cpp)
 
 if(APPLE)
     find_package(glfw3 REQUIRED)
