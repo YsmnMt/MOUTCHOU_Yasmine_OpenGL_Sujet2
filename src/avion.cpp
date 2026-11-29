@@ -3,8 +3,8 @@
 #include <cmath>
 #include "glm/gtc/matrix_transform.hpp"
 
-Avion::Avion(glm::vec3 positionDepart) :
-    position(positionDepart), vitesse(VITESSE_MIN), angleHorizontal(0.0f), angleVertical(0.0f), angleRoulis(0.0f), sensVirage(0.0f)
+Avion::Avion(glm::vec3 positionDepart, float angleDepart) :
+    position(positionDepart), vitesse(VITESSE_MIN), angleHorizontal(angleDepart), angleVertical(0.0f), angleRoulis(0.0f), sensVirage(0.0f)
 {
 
 }

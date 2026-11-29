@@ -6,7 +6,7 @@
 class Avion
 {
 public:
-    Avion(glm::vec3 positionDepart);
+    Avion(glm::vec3 positionDepart, float angleDepart);
 
     //Les commandes du mode de contrôle de l'avion pour l'utilisateur
 

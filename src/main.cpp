@@ -94,7 +94,7 @@ int main()
     shader.Bind();
 
     Object modeleAvion(path+"/obj/avion_ligne.obj",path+"/textures/avion_bryanair.png");
-    Avion avion(glm::vec3(0, 50, 0));
+    Avion avion(glm::vec3(0, 50, 0), 3.14f); //on place l'avion au centre de la carte, le nez vers le nord
 
     /////////////////////////On crée le sol/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -132,7 +132,7 @@ int main()
     const float rayonSoleil = 2000.0f;
     const float heuresParSeconde = 24.0f/60.0f;
 
-    PointLight soleil(glm::vec3(rayonSoleil, 0, 0), glm::vec3(1, 1, 1), 4000000.0f);
+    PointLight soleil(glm::vec3(rayonSoleil, 0, 0), glm::vec3(1, 1, 1), 3000000.0f);
 
     UserInterface reglages(&soleil, window);
 
@@ -141,8 +141,12 @@ int main()
     // Assure que l'on peut capturer la touche d'échappement enfoncée ci-dessous
     glfwSetInputMode(window, GLFW_STICKY_KEYS, GL_TRUE);
 
-    //On indique la couleur de fond
-    glClearColor(0.0f, 0.0f, 0.4f, 0.0f);
+    //On indique la couleur de fond du ciel et de la lumière ambiante selon le moment de la journée
+    const glm::vec3 couleurNuit(0.02f, 0.02f, 0.08f);
+    const glm::vec3 couleurJour(0.45f, 0.70f, 1.0f);
+    const glm::vec3 couleurHorizon(0.95f, 0.50f, 0.25f); //Appliquée à l'aube et au crépuscule
+    const glm::vec3 ambiantJour(0.5f, 0.5F, 0.5f);
+    const glm::vec3 ambiantNuit(0.15f, 0.17f, 0.28f);
 
     //On autorise les tests de profondeur
 
@@ -158,8 +162,6 @@ int main()
 
         ////////////////On commence par update le temps///////////////
 
-        renderer.Clear();
-
         currentTime = glfwGetTime();
         deltaTime = currentTime-lastTime;
         lastTime = currentTime;
@@ -174,6 +176,21 @@ int main()
         float angleSoleil = (reglages.heure - 6.0f)/24.0f * 2.0f * 3.14f;
 
         soleil.position = glm::vec3(rayonSoleil * cos(angleSoleil), rayonSoleil * sin(angleSoleil), 0);
+
+        //la couleur du ciel change selon la hauteur du soleil
+        float hauteurSoleil = sin(angleSoleil); //1 à midi; 0 pour l'horizon (aube et crépuscule); -1 la nuit
+        float jour = glm::clamp(hauteurSoleil * 3.0f + 0.5f, 0.0f, 1.0f);
+        float horizon = glm::clamp(1.0f - glm::abs(hauteurSoleil) * 3.0f, 0.0f, 1.0f);
+        glm::vec3 ciel = glm::mix(couleurNuit, couleurJour, jour); //mélange jour et nuit
+        ciel = glm::mix(ciel, couleurHorizon, horizon * 0.7f);
+        glClearColor(ciel.r, ciel.g, ciel.b, 1.0f);
+
+        renderer.Clear(); //on efface l'écran avec la couleur du ciel
+
+        //la lumière du ciel suit également l'heure
+        float lumiereCiel = glm::clamp(hauteurSoleil * 3.0f + 1.5f, 0.0f, 1.0f);
+        shader.setUniform3fv("ambiantLight", glm::mix(ambiantNuit, ambiantJour, lumiereCiel));
+
         soleil.Bind(&shader);
         pilotage.update(deltaTime, &shader);
         camera.computeMatrices(width, height);

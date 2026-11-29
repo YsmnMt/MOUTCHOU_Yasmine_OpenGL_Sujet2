@@ -52,6 +52,4 @@ void AvionControls::update(float deltaTime, Shader *shader)
     glm::vec3 visionCam = glm::normalize(positionAvion - m_Camera->position);
     m_Camera->horizontalAngle = atan2(visionCam.x, visionCam.z);
     m_Camera->verticalAngle = asin(visionCam.y);
-
-    shader->setUniform3fv("ambiantLight", glm::vec3(0.2, 0.2, 0.2));
 }
