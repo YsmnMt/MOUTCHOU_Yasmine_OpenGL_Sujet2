@@ -38,6 +38,7 @@ void UserInterface::Draw()
     ImGui::Text("Altitude de vol : %.0f", position.y);
     ImGui::Text("Latitude : %.2f° %s", glm::abs(latitude), latitude >= 0 ? "N" : "S");
     ImGui::Text("Longitude : %.2f° %s", glm::abs(longitude), longitude >= 0 ? "E" : "O");
+    ImGui::Text("Nombre de crashs : %d", m_avion->getNombreCrashs());
     ImGui::End();
 
     ImGui::Render();

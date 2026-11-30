@@ -18,6 +18,7 @@ public:
 
     glm::vec3 getPosition() const;
     float getVitesse() const;
+    int getNombreCrashs() const;
     glm::vec3 getDirection() const;
     glm::mat4 getModelMatrix() const;
 
@@ -28,6 +29,11 @@ private:
     float angleVertical;
     float angleRoulis; //inclinaison des ailes lors d'un virage à gauche ou à droite
     float sensVirage;
+
+    glm::vec3 positionInitiale;
+    float angleInitial; //pour revenir au départ suite à un crash
+    int nombreCrashs;
+    void redemarrer();
 
     static constexpr float VITESSE_MIN = 10.0f;
     static constexpr float VITESSE_MAX = 50.0f;
@@ -40,6 +46,9 @@ private:
 
     static constexpr float ROULIS_MAX = 0.5f;
     static constexpr float VITESSE_ROULIS = 3.0f;
+
+    static constexpr float ALTITUDE_MIN = 3.0f; //altitude minimale, en dessous l'avion touche le sol
+    static constexpr float ALTITUDE_MAX = 200.0f;
 };
 
 #endif // AVION_H

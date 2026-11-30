@@ -4,7 +4,8 @@
 #include "glm/gtc/matrix_transform.hpp"
 
 Avion::Avion(glm::vec3 positionDepart, float angleDepart) :
-    position(positionDepart), vitesse(VITESSE_MIN), angleHorizontal(angleDepart), angleVertical(0.0f), angleRoulis(0.0f), sensVirage(0.0f)
+    position(positionDepart), vitesse(VITESSE_MIN), angleHorizontal(angleDepart), angleVertical(0.0f), angleRoulis(0.0f), sensVirage(0.0f),
+    positionInitiale(positionDepart), angleInitial(angleDepart), nombreCrashs(0)
 {
 }
 
@@ -38,6 +39,19 @@ void Avion::avancer(float deltaTime)
     angleRoulis += (roulisCible - angleRoulis) * std::min(1.0f, VITESSE_ROULIS * deltaTime);
     sensVirage = 0.0f;
     position += getDirection() * vitesse * deltaTime;
+    position.y = std::min(position.y, ALTITUDE_MAX);
+    if(position.y < ALTITUDE_MIN) //crash car l'avion touche le sol
+        redemarrer();
+}
+
+void Avion::redemarrer()
+{
+    position = positionInitiale;
+    angleHorizontal = angleInitial;
+    angleVertical = 0.0f;
+    angleRoulis = 0.0f;
+    vitesse = VITESSE_MIN;
+    nombreCrashs++;
 }
 
 glm::vec3 Avion::getPosition() const
@@ -48,6 +62,11 @@ glm::vec3 Avion::getPosition() const
 float Avion::getVitesse() const
 {
     return vitesse;
+}
+
+int Avion::getNombreCrashs() const
+{
+    return nombreCrashs;
 }
 
 //Méthode qui transforme les deux angles en la direction vers laquelle pointe le nez de l'avion
