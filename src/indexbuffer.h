@@ -3,9 +3,7 @@
 
 #include <vector>
 #include <map>
-
 #include <glm/glm.hpp>
-
 #include <string.h> // for memcmp
 
 class IndexBuffer

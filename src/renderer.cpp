@@ -2,7 +2,6 @@
 
 Renderer::Renderer()
 {
-
 }
 
 void GLClearError()

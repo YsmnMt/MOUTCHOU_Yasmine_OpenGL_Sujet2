@@ -2,7 +2,6 @@
 #define OBJECT_H
 
 #include <string>
-
 #include <glm/glm.hpp>
 
 #include "vertexbuffer.h"

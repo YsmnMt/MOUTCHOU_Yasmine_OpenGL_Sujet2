@@ -2,7 +2,6 @@
 
 PointLight::PointLight(glm::vec3 position, glm::vec3 color, float power):position(position), color(color),power(power)
 {
-
 }
 
 void PointLight::Bind(Shader *shader)
@@ -16,5 +15,4 @@ void PointLight::Bind(Shader *shader)
 
 void PointLight::Unbind()
 {
-
 }

@@ -46,7 +46,6 @@ GLuint Shader::LoadShaders(const std::string vertex_file_path,const std::string 
     GLint Result = GL_FALSE;
     int InfoLogLength;
 
-
     // Compile Vertex Shader
     char const * VertexSourcePointer = VertexShaderCode.c_str();
     glShaderSource(VertexShaderID, 1, &VertexSourcePointer , NULL);
@@ -60,8 +59,6 @@ GLuint Shader::LoadShaders(const std::string vertex_file_path,const std::string 
         glGetShaderInfoLog(VertexShaderID, InfoLogLength, NULL, &VertexShaderErrorMessage[0]);
         printf("%s\n", &VertexShaderErrorMessage[0]);
     }
-
-
 
     // Compile Fragment Shader
     char const * FragmentSourcePointer = FragmentShaderCode.c_str();
@@ -77,15 +74,12 @@ GLuint Shader::LoadShaders(const std::string vertex_file_path,const std::string 
         printf("%s\n", &FragmentShaderErrorMessage[0]);
     }
 
-
-
     // Link the program
     printf("Linking program\n");
     GLuint ProgramID = glCreateProgram();
     glAttachShader(ProgramID, VertexShaderID);
     glAttachShader(ProgramID, FragmentShaderID);
     glLinkProgram(ProgramID);
-
 
     glValidateProgram(ProgramID);
 
@@ -97,7 +91,6 @@ GLuint Shader::LoadShaders(const std::string vertex_file_path,const std::string 
         glGetProgramInfoLog(ProgramID, InfoLogLength, NULL, &ProgramErrorMessage[0]);
         printf("%s\n", &ProgramErrorMessage[0]);
     }
-
 
     glDetachShader(ProgramID, VertexShaderID);
     glDetachShader(ProgramID, FragmentShaderID);
@@ -136,8 +129,6 @@ void Shader::Unbind() const
 {
     GLCall(glUseProgram(0));
 }
-
-
 
 void Shader::setUniform1i(const std::string &name, int value)
 {

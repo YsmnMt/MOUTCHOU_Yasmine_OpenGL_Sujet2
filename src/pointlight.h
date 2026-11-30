@@ -13,8 +13,6 @@ public:
     float power;
     void Bind(Shader *shader);
     void Unbind();
-private:
-
 };
 
 #endif // POINTLIGHT_H

@@ -8,7 +8,6 @@ Camera::Camera(float width, float height):position(0,0,5), horizontalAngle(3.14)
 
 void Camera::computeMatrices(float width, float height)
 {
-
     glm::vec3 direction(
         cos(verticalAngle) * sin(horizontalAngle),
         sin(verticalAngle),
@@ -34,7 +33,6 @@ void Camera::computeMatrices(float width, float height)
         position+direction, // and looks here : at the same position, plus "direction"
         up                  // Head is up (set to 0,-1,0 to look upside-down)
         );
-
 }
 
 void Camera::setFoV(float newFoV)
