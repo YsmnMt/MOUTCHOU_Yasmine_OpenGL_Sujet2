@@ -40,7 +40,23 @@ void Avion::avancer(float deltaTime)
     sensVirage = 0.0f;
     position += getDirection() * vitesse * deltaTime;
     position.y = std::min(position.y, ALTITUDE_MAX);
-    if(position.y < ALTITUDE_MIN) //crash car l'avion touche le sol
+
+    //passage d'un pôle : on ressort 180° de longitude plus loin (en repartant dans l'autre sens)
+    if (position.z < -DEMI_COTE_CARTE || position.z > DEMI_COTE_CARTE)
+    {
+        position.z = glm::clamp(position.z, -DEMI_COTE_CARTE, DEMI_COTE_CARTE);
+        position.x += DEMI_COTE_CARTE;
+        angleHorizontal += 3.14f;
+    }
+
+    //passage est-ouest : en sortant d'un côté du plan, on revient par le côté opposé
+    if(position.x > DEMI_COTE_CARTE)
+        position.x -= 2.0f * DEMI_COTE_CARTE;
+    if(position.x < -DEMI_COTE_CARTE)
+        position.x += 2.0f * DEMI_COTE_CARTE;
+
+    //crash car l'avion touche le sol
+    if(position.y < ALTITUDE_MIN)
         redemarrer();
 }
 

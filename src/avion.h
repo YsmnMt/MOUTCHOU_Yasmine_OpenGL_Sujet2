@@ -49,6 +49,8 @@ private:
 
     static constexpr float ALTITUDE_MIN = 3.0f; //altitude minimale, en dessous l'avion touche le sol
     static constexpr float ALTITUDE_MAX = 200.0f;
+
+    static constexpr float DEMI_COTE_CARTE = 500.0f; //même valeur que la variable demiCote dans main.cpp
 };
 
 #endif // AVION_H

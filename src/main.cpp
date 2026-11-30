@@ -64,6 +64,7 @@ int main()
         fprintf(stderr, "Failed to initialize GLEW\n");
         return -1;
     }
+
     glEnable(GL_CULL_FACE);
 
     /////////////////////////Création du renderer, qui permettra de faire les dessins///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -148,7 +149,7 @@ int main()
     const glm::vec3 couleurNuit(0.02f, 0.02f, 0.08f);
     const glm::vec3 couleurJour(0.45f, 0.70f, 1.0f);
     const glm::vec3 couleurHorizon(0.95f, 0.50f, 0.25f); //Appliquée à l'aube et au crépuscule
-    const glm::vec3 ambiantJour(0.5f, 0.5F, 0.5f);
+    const glm::vec3 ambiantJour(0.5f, 0.5f, 0.5f);
     const glm::vec3 ambiantNuit(0.15f, 0.17f, 0.28f);
 
     //On autorise les tests de profondeur
@@ -181,7 +182,7 @@ int main()
         soleil.position = glm::vec3(rayonSoleil * cos(angleSoleil), rayonSoleil * sin(angleSoleil), 0);
 
         //la couleur du ciel change selon la hauteur du soleil
-        float hauteurSoleil = sin(angleSoleil); //1 à midi; 0 pour l'horizon (aube et crépuscule); -1 la nuit
+        float hauteurSoleil = sin(angleSoleil); //1 à midi; 0 pour l'horizon (aube et crépuscule); -1 à minuit
         float jour = glm::clamp(hauteurSoleil * 3.0f + 0.5f, 0.0f, 1.0f);
         float horizon = glm::clamp(1.0f - glm::abs(hauteurSoleil) * 3.0f, 0.0f, 1.0f);
         glm::vec3 ciel = glm::mix(couleurNuit, couleurJour, jour); //mélange jour et nuit
@@ -190,7 +191,7 @@ int main()
 
         shader.setUniform3fv("couleurBrouillard", ciel); //afin que le brouillard prenne la couleur du ciel
 
-        renderer.Clear(); //on efface l'écran avec la couleur du ciel
+        renderer.Clear();
 
         //la lumière du ciel suit également l'heure
         float lumiereCiel = glm::clamp(hauteurSoleil * 3.0f + 1.5f, 0.0f, 1.0f);
@@ -236,6 +237,7 @@ int main()
         //get the events
         glfwPollEvents();
     }
+
     glfwTerminate();
 
     return 0;
