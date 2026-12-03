@@ -89,15 +89,15 @@ src/        code C++ (classes Avion, AvionControls, UserInterface, etc.) et ImGu
 shaders/    vertex shader et fragment shader
 obj/        modèle 3D de l'avion
 textures/   cartes NASA (jour et nuit) et texture de l'avion
-images/ GIF et capture d'écran utilisés dans ce README
+images/     GIF et capture d'écran utilisés dans ce README
 ```
  
 ## Crédits
  
-- **Base du projet** : code du TP OpenGL de M. Florent Geniet (versions V1 à V9), nettoyé (lignes vides et code commenté retirés)
-- **Carte du jour** : NASA Earth Observatory, *Blue Marble* (juillet, avec relief)
-- **Carte de nuit** : NASA Earth Observatory, *Black Marble 2016*
-- **Modèle 3D** : « Jet airplane » de weirdybeardyman (licence CC0), coordonnées de texture des moteurs corrigées dans Blender
+- **Base du projet** : code du TP OpenGL de M. Florent Geniet (https://gitlab.com/fgeniet/opengl_tp, versions corrigées, de la V1 à la V9), nettoyé (lignes vides et code commenté retirés)
+- **Carte du jour** : NASA Earth Observatory, *Blue Marble Next Generation* avec relief terrestre et sous-marin, juillet (https://visibleearth.nasa.gov/images/73751/july-blue-marble-next-generation-w-topography-and-bathymetry)
+- **Carte de nuit** : NASA Earth Observatory, *Black Marble 2016* (https://visibleearth.nasa.gov/images/144898/earth-at-night-black-marble-2016-color-maps)
+- **Modèle 3D** : « Jet airplane » (https://opengameart.org/content/jet-airplane) de weirdybeardyman (licence CC0), coordonnées de texture des moteurs corrigées dans Blender
 - **Bibliothèques** : GLFW, GLEW, GLM, Dear ImGui, stb_image
  
 ## Usage de l'IA
