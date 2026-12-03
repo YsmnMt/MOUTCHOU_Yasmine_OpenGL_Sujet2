@@ -23,7 +23,8 @@ add_executable(tp1 src/main.cpp
     src/imgui/imgui.cpp src/imgui/imgui_draw.cpp src/imgui/imgui_tables.cpp src/imgui/imgui_widgets.cpp src/imgui/imgui_demo.cpp
     src/imgui/backends/imgui_impl_glfw.cpp src/imgui/backends/imgui_impl_opengl3.cpp
     src/avion.h src/avion.cpp
-    src/avioncontrols.h src/avioncontrols.cpp)
+    src/avioncontrols.h src/avioncontrols.cpp
+    README.md)
 
 target_compile_definitions(tp1 PRIVATE DOSSIER_PROJET="${CMAKE_CURRENT_SOURCE_DIR}")
 
